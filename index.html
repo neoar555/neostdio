@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoStudio | Servicios Digitales y Trámites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body class="navidad-activa">
+
+    <!-- Efecto mágico de nieve -->
+    <canvas id="nieve-canvas"></canvas>
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="navbar">
+        <div class="nav-contenedor">
+            <a href="#inicio" class="marca" onclick="cambiarVista('inicio')">
+                <!-- Si guardas tu logo como logo.png, descomenta la línea de abajo y borra el span -->
+                <img src="logo.png" alt="NeoStudio Logo" class="logo-img">
+                <!-- <span class="logo-icono"><i class="fa-solid fa-bolt"></i></span> -->
+                <span class="marca-texto">NeoStudio</span>
+                <span class="gorrito-navidad" title="¡Felices Fiestas!">🎄</span>
+            </a>
+
+            <!-- Botón hamburguesa para celular -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#inicio" class="nav-item activo" data-vista="inicio" onclick="cambiarVista('inicio')">Inicio</a>
+                
+                <!-- Menú desplegable igual que en tu Google Sites -->
+                <div class="dropdown">
+                    <button class="nav-item dropdown-btn" onclick="toggleDropdown(event)">
+                        Servicios <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <a href="#servicios-digitales" onclick="cambiarVista('servicios-digitales')">
+                            <i class="fa-solid fa-laptop-code"></i> Servicios Digitales
+                        </a>
+                        <a href="#tramites" onclick="cambiarVista('tramites')">
+                            <i class="fa-solid fa-file-signature"></i> Trámites en Línea
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#contacto" class="nav-item" data-vista="contacto" onclick="cambiarVista('contacto')">Contacto</a>
+                <a href="#acerca" class="nav-item" data-vista="acerca" onclick="cambiarVista('acerca')">Acerca de</a>
+                
+                <!-- Espacio reservado para tus futuros minijuegos -->
+                <a href="#minijuegos" class="nav-item nav-juegos" data-vista="minijuegos" onclick="cambiarVista('minijuegos')">
+                    <i class="fa-solid fa-gamepad"></i> Juegos <span class="badge-pronto">Pronto</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DE VISTAS -->
+    <main id="app-contenido">
+
+        <!-- ==================== 1. VISTA INICIO ==================== -->
+        <section id="vista-inicio" class="vista activa">
+            <div class="hero hero-inicio">
+                <div class="cinta-navidad">✨🎅🏻 ¡Felices Fiestas! 🎄✨</div>
+                <h1>¡Bienvenid@ a <span class="texto-brillo">NeoStudio</span>!</h1>
+                <p class="subtitulo-hero">Servicios digitales, trámites en línea y soluciones tecnológicas a tu alcance.</p>
+                
+                <!-- Redes rápidas debajo del banner (como en tu captura) -->
+                <div class="redes-hero">
+                    <a href="https://wa.me/524625297653" target="_blank" class="btn-red wa" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="#contacto" onclick="cambiarVista('contacto')" class="btn-red fb" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i> Facebook
+                    </a>
+                </div>
+            </div>
+
+            <div class="contenedor">
+                <!-- Presentación principal -->
+                <div class="tarjeta-presentacion">
+                    <p>En <strong>NeoStudio</strong> te ofrecemos <strong>servicios relacionados con la tecnología</strong>. Te aseguramos un <strong>trato amigable, de respeto pero sobre todo con mucha responsabilidad</strong>. Anímate y da un recorrido en todos nuestros servicios, que aunque son pocos tenemos <strong>alta experiencia en ellos</strong>.</p>
+                    <p>Ofrecemos <strong>precios muy accesibles</strong> a toda la población y un <strong>nivel de calidad</strong> que no te ofrecen en cualquier lugar.</p>
+                    <p class="destacado-saludo">¡Ponte en contacto con nosotros y te atenderemos en el menor tiempo posible! 🤩</p>
+                    <p class="nota-cita">(NOTA: <strong>Puede que algunos servicios o trámites requieran agendar una cita.</strong> Para mayor información, ve al apartado <a href="#contacto" onclick="cambiarVista('contacto')">"Contacto"</a>.)</p>
+                </div>
+
+                <!-- Accesos directos a Servicios (desde pantalla principal) -->
+                <div class="bloque-accesos">
+                    <h2 class="titulo-seccion">¿Qué necesitas hoy?</h2>
+                    <div class="grid-dos-columnas">
+                        <div class="tarjeta-acceso" onclick="cambiarVista('servicios-digitales')">
+                            <div class="icono-box cian"><i class="fa-solid fa-desktop"></i></div>
+                            <h3>Servicios Digitales</h3>
+                            <p>Soporte, asesoría tecnológica y herramientas digitales para ti.</p>
+                            <span class="link-flecha">Explorar servicios <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                        <div class="tarjeta-acceso" onclick="cambiarVista('tramites')">
+                            <div class="icono-box dorado"><i class="fa-solid fa-file-lines"></i></div>
+                            <h3>Trámites en Línea</h3>
+                            <p>Gestión rápida de documentos oficiales entregados directo a tu WhatsApp.</p>
+                            <span class="link-flecha">Ver trámites <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL DE AVISOS (Debajo en la pantalla principal) -->
+                <div class="panel-avisos">
+                    <div class="avisos-header">
+                        <i class="fa-solid fa-bell"></i>
+                        <h3>Panel de Avisos y Temporada Navideña</h3>
+                    </div>
+                    <ul class="lista-avisos">
+                        <li>
+                            <span class="etiqueta-aviso navidad">🎄 Diciembre</span>
+                            <p><strong>¡Felices Fiestas Decembrinas!</strong> Durante estas fechas decembrinas seguimos atendiendo tus solicitudes digitales. Te recomendamos anticipar tus trámites por alta demanda de fin de año.</p>
+                        </li>
+                        <li>
+                            <span class="etiqueta-aviso info">📱 Entrega Digital</span>
+                            <p>Recuerda que <strong>todos los trámites se entregan en formato digital vía WhatsApp</strong> listos para que los imprimas donde prefieras y cuando quieras.</p>
+                        </li>
+                        <li>
+                            <span class="etiqueta-aviso alerta">⏳ Tiempos</span>
+                            <p>Algunos trámites pueden tomar hasta <strong>5 días hábiles</strong>. ¡Solicítalos con anticipación!</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. VISTA SERVICIOS DIGITALES ==================== -->
+        <section id="vista-servicios-digitales" class="vista">
+            <div class="hero hero-digital">
+                <span class="badge-ruta">Servicios / Digitales</span>
+                <h1>Servicios Digitales</h1>
+                <p>Soluciones prácticas en tecnología con precios accesibles y atención personalizada.</p>
+            </div>
+
+            <div class="contenedor">
+                <div class="grid-tarjetas">
+                    <div class="tarjeta-item">
+                        <div class="icono-box cian"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h3>Asesoría y Soporte Técnico</h3>
+                        <p>Ayuda con configuración de equipos, optimización, software y dudas tecnológicas cotidianas.</p>
+                        <button class="btn-solicitar" onclick="enviarWhatsApp('Asesoría y Soporte Técnico')">
+                            <i class="fa-brands fa-whatsapp"></i> Consultar servicio
+                        </button>
+                    </div>
+
+                    <div class="tarjeta-item">
+                        <div class="icono-box cian"><i class="fa-solid fa-file-word"></i></div>
+                        <h3>Edición y Formatos de Documentos Digitales</h3>
+                        <p>Elaboración y corrección de documentos, currículums (CV), presentaciones y archivos PDF.</p>
+                        <button class="btn-solicitar" onclick="enviarWhatsApp('Edición y Formatos Digitales')">
+                            <i class="fa-brands fa-whatsapp"></i> Consultar servicio
+                        </button>
+                    </div>
+
+                    <div class="tarjeta-item">
+                        <div class="icono-box cian"><i class="fa-solid fa-globe"></i></div>
+                        <h3>Cuentas, Correos y Plataformas</h3>
+                        <p>Creación y recuperación de cuentas, configuración en celular y navegación segura.</p>
+                        <button class="btn-solicitar" onclick="enviarWhatsApp('Cuentas y Plataformas')">
+                            <i class="fa-brands fa-whatsapp"></i> Consultar servicio
+                        </button>
+                    </div>
+                </div>
+
+                <div class="volver-centro">
+                    <button class="btn-secundario" onclick="cambiarVista('tramites')">Ver también Trámites en Línea →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. VISTA TRÁMITES ==================== -->
+        <section id="vista-tramites" class="vista">
+            <div class="hero hero-tramites">
+                <span class="badge-ruta">Servicios / Trámites</span>
+                <h1>Trámites en Línea</h1>
+                <p>Evita filas largas. Gestionamos tus documentos oficiales de forma segura.</p>
+            </div>
+
+            <div class="contenedor">
+                <!-- Reglas importantes de tu página actual en tarjetas visuales -->
+                <div class="caja-reglas">
+                    <h2><i class="fa-solid fa-circle-exclamation"></i> Trámites en línea que manejamos hasta ahora</h2>
+                    <div class="grid-reglas">
+                        <div class="regla-item">
+                            <strong>👀 ¿No ves tu trámite?</strong>
+                            <p>Si el trámite que buscas no aparece en nuestra lista, comunícate con nosotros para saber si está disponible y lo podemos realizar.</p>
+                        </div>
+                        <div class="regla-item importante">
+                            <strong>📱 Entrega 100% Digital (Sin impresión):</strong>
+                            <p><u>No cuento con impresora</u>, todo trámite será entregado en digital, no en físico. Asegúrate de contar con WhatsApp para enviarte el documento requerido y tú te encargues de imprimirlo las veces que lo ocupes.</p>
+                        </div>
+                        <div class="regla-item">
+                            <strong>⏰ ¡Anticipa tu solicitud!</strong>
+                            <p>Algunos trámites suelen durar tiempo, así que asegúrate de anticipar tu solicitud para evitar molestias.</p>
+                        </div>
+                        <div class="regla-item">
+                            <strong>🏷️ Aviso sobre descuentos:</strong>
+                            <p>A veces suelo dar descuentos en trámites, pero para algunos casos especiales que requieran un gasto extra (por ejemplo, un acta de nacimiento tiene un costo extra) <u>no se tomarán en cuenta estos descuentos</u>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catálogo rápido de trámites -->
+                <h3 class="titulo-seccion" style="margin-top: 2rem;">Solicita tu trámite por WhatsApp</h3>
+                <div class="grid-tarjetas">
+                    <div class="tarjeta-item">
+                        <div class="icono-box dorado"><i class="fa-solid fa-scroll"></i></div>
+                        <h3>Actas Certificadas</h3>
+                        <p>Nacimiento, matrimonio y defunción (aplica costo oficial del estado).</p>
+                        <button class="btn-solicitar" onclick="enviarWhatsApp('Acta Certificada')">
+                            <i class="fa-brands fa-whatsapp"></i> Solicitar
+                        </button>
+                    </div>
+
+                    <div class="tarjeta-item">
+                        <div class="icono-box dorado"><i class="fa-solid fa-id-card"></i></div>
+                        <h3>CURP Certificada</h3>
+                        <p>Descarga oficial verificada lista para imprimir.</p>
+                        <button class="btn-solicitar" onclick="enviarWhatsApp('CURP Certificada')">
+                            <i class="fa-brands fa-whatsapp"></i> Solicitar
+                        </button>
+                    </div>
+
+                    <div class="tarjeta-item">
+                        <div class="icono-box dorado"><i class="fa-solid fa-building-columns"></i></div>
+                        <h3>Trámites SAT / Citas</h3>
+                        <p>Constancia de Situación Fiscal, citas y asesoría básica en portal.</p>
+                        <button class="btn-solicitar" onclick="enviarWhatsApp('Trámite SAT / Cita')">
+                            <i class="fa-brands fa-whatsapp"></i> Solicitar
+                        </button>
+                    </div>
+
+                    <div class="tarjeta-item">
+                        <div class="icono-box dorado"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                        <h3>Otro Trámite en Línea</h3>
+                        <p>Pregúntanos disponibilidad para cualquier otro documento digital.</p>
+                        <button class="btn-solicitar" onclick="enviarWhatsApp('Consulta sobre otro trámite')">
+                            <i class="fa-brands fa-whatsapp"></i> Preguntar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. VISTA CONTACTO ==================== -->
+        <section id="vista-contacto" class="vista">
+            <div class="hero hero-contacto">
+                <h1>Contacto</h1>
+                <p>Agenda tu cita o mándanos mensaje directo.</p>
+            </div>
+
+            <div class="contenedor">
+                <div class="tarjeta-presentacion">
+                    <h3>📅 Sobre nuestro sistema de citas</h3>
+                    <p>Para agilizar tu atención, hemos creado el <strong>apartado de citas</strong>, en el cual al ponerte en contacto con nosotros te agendaremos una cita (a falta de disponibilidad nuestra). Algunos de nuestros servicios no requieren cita; al ponerte en contacto te daremos toda la información y ayuda requerida.</p>
+                    <p>Ten en cuenta que necesitas <strong>anticipar tu solicitud</strong>, ya que en algunos servicios hay <strong>demoras de hasta 5 días hábiles</strong> (por ejemplo, los Trámites en Línea).</p>
+                    <p class="nota-humana"><em>"No es por ser mala persona, no tenemos tiempo por el estudio. Por esto mismo se creó este apartado para tratar de agendarte cita (si se requiere) y encontrar un día en el que tanto el cliente como nosotros estemos de acuerdo."</em></p>
+                </div>
+
+                <!-- Bot de WhatsApp NeoMichi -->
+                <div class="tarjeta-neomichi">
+                    <div class="michi-icono">🐱🤖</div>
+                    <h3>¡Contáctanos a través de nuestro WhatsApp Oficial!</h3>
+                    <p class="michi-sub">¡¡Nuestro Bot <strong>NeoMichi</strong> te estará esperando!!</p>
+                    <p>Pulsa el botón "Enviar Mensaje". Allá nos vemos... 😉</p>
+                    
+                    <div class="botones-contacto">
+                        <button class="btn-whatsapp-grande" onclick="enviarWhatsApp('¡Hola NeoMichi! Me gustaría información o agendar una cita')">
+                            <i class="fa-brands fa-whatsapp"></i> Enviar Mensaje a NeoMichi
+                        </button>
+                        <a href="https://facebook.com" target="_blank" class="btn-facebook-grande">
+                            <i class="fa-brands fa-facebook"></i> Página Oficial en Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. VISTA ACERCA DE ==================== -->
+        <section id="vista-acerca" class="vista">
+            <div class="hero hero-acerca">
+                <h1>Acerca de</h1>
+                <p>Conoce más sobre NeoStudio y nuestras políticas de servicio.</p>
+            </div>
+
+            <div class="contenedor">
+                <div class="tarjeta-presentacion" style="text-align: center;">
+                    <p style="font-size: 1.1rem;">Hola, muchísimas gracias por tu visita.</p>
+                    <p>Recibe un cordial saludo de todo el equipo de <strong>NeoStudio</strong> y... ¡Gracias por tu apoyo! 🎄✨</p>
+                    <hr class="divisor-sutil">
+                    <p class="version-tag">Página migrada con mucho amor a código propio • <strong>Versión 3.0 (Edición Navideña)</strong></p>
+                    <p>© 2026 <strong>NeoStudio</strong>. Todos los derechos reservados.</p>
+                </div>
+
+                <div class="grid-dos-columnas" style="margin-top: 1.5rem;">
+                    <div class="tarjeta-legal">
+                        <h3>Términos y Condiciones (Simplificados)</h3>
+                        <p>Los servicios ofrecidos en esta plataforma consisten estrictamente en la asistencia, asesoría y facilitación de trámites y servicios digitales. Los tiempos de respuesta dependen de la disponibilidad por horarios de estudio y de las plataformas oficiales externas.</p>
+                    </div>
+
+                    <div class="tarjeta-legal">
+                        <h3>Aviso de Deslinde de Responsabilidad (Disclaimer)</h3>
+                        <p>NeoStudio actúa únicamente como intermediario de apoyo digital. No somos una entidad gubernamental oficial; los documentos emitidos provienen directamente de los portales públicos autorizados por cada dependencia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. VISTA FUTUROS MINIJUEGOS ==================== -->
+        <section id="vista-minijuegos" class="vista">
+            <div class="hero hero-inicio">
+                <div class="cinta-navidad">🎮 Zona Recreativa NeoStudio</div>
+                <h1>Minijuegos</h1>
+                <p>¡Próximamente estamos preparando minijuegos navideños y arcade aquí mismo!</p>
+            </div>
+            <div class="contenedor" style="text-align: center;">
+                <div class="tarjeta-presentacion">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🕹️🎄</div>
+                    <h3>¡En construcción!</h3>
+                    <p>Muy pronto podrás divertirte mientras esperas tu trámite. Mientras tanto, regresa al inicio o explora nuestros servicios.</p>
+                    <button class="btn-solicitar" style="max-width: 250px; margin: 1.5rem auto 0;" onclick="cambiarVista('inicio')">
+                        Volver al Inicio
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026 <strong>NeoStudio</strong> • Todos los derechos reservados</p>
+        <div class="footer-controles">
+            <button id="btn-nieve" class="btn-navidad-toggle">❄️ Pausar / Activar Nieve</button>
+        </div>
+        <!-- MINI REPRODUCTOR NAVIDEÑO -->
+        <!-- <div class="reproductor-navidad" id="reproductor-box">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/HMLUpcCKdM0?si=CUCTTZp2sfVRkbCh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div> -->
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <button class="whatsapp-flotante" onclick="enviarWhatsApp('Hola NeoStudio, tengo una consulta')" aria-label="Chat de WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
