@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NeoStudio | Zona de Minijuegos Navideños</title>
+    <link rel="icon" href="./img/neologo.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body class="navidad-activa">
+
+    <!-- Nieve animada -->
+    <canvas id="nieve-canvas"></canvas>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="nav-contenedor">
+            <a href="index.html" class="marca">
+                <img src="logo.png" alt="NeoStudio Logo" class="logo-img">
+                <!-- <span class="logo-icono"><i class="fa-solid fa-bolt"></i></span> -->
+                <span class="marca-texto">NeoStudio</span>
+                <span class="gorrito-navidad">🎄</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-item">Inicio</a>
+                <a href="index.html#servicios-digitales" class="nav-item">Servicios</a>
+                <a href="index.html#contacto" class="nav-item">Contacto</a>
+                <a href="index.html#acerca" class="nav-item">Acerca de</a>
+                <a href="juegos.html" class="nav-item activo nav-juegos">
+                    <i class="fa-solid fa-gamepad"></i> Juegos
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Guirnalda de foquitos navideños -->
+    <div class="guirnalda-navidad" id="guirnalda-luces" aria-hidden="true"></div>
+
+    <!-- ENCABEZADO DE JUEGOS -->
+    <section class="hero hero-inicio">
+        <div class="cinta-navidad">🎮 Arcade Navideño NeoStudio</div>
+        <h1>¡Diviértete mientras esperas!</h1>
+        <p class="subtitulo-hero">Juega directo desde tu celular o computadora. ¿Cuántos puntos puedes lograr?</p>
+        
+        <!-- Selector de juegos -->
+         <div class="selector-juegos">
+            <button class="btn-tab-juego activo" onclick="mostrarJuego('catch', this)">
+                🛷 Atrapa Regalos
+            </button>
+            <button class="btn-tab-juego" onclick="mostrarJuego('memoria', this)">
+                🃏 Memoria Festiva
+            </button>
+            <button class="btn-tab-juego" onclick="mostrarJuego('wordle', this)">
+                🔤 Palabra Secreta
+            </button>
+        </div>
+    </section>
+
+    <main class="contenedor">
+
+        <!-- ==================== JUEGO 1: ATRAPA REGALOS ==================== -->
+        <section id="panel-catch" class="panel-juego activo">
+            <div class="marcador-juego">
+                <div>Puntos: <strong id="puntos-catch">0</strong></div>
+                <div>Récord: <strong id="record-catch">0</strong></div>
+                <div>Vidas: <strong id="vidas-catch">❤️❤️❤️</strong></div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas-catch" width="340" height="440"></canvas>
+                
+                <!-- Pantalla de inicio / Game Over del juego -->
+                <div id="overlay-catch" class="overlay-juego">
+                    <h2 id="titulo-overlay-catch">🛷 Atrapa los Regalos</h2>
+                    <p id="desc-overlay-catch">Desliza tu dedo (o usa las flechas ◀ ▶) para atrapar 🎁 y ⭐. ¡Evita el 💣!</p>
+                    <button class="btn-jugar" onclick="iniciarCatch()">¡Jugar Ahora!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== JUEGO 2: MEMORIA NAVIDEÑA ==================== -->
+        <section id="panel-memoria" class="panel-juego">
+            <div class="marcador-juego">
+                <div>Intentos: <strong id="intentos-memoria">0</strong></div>
+                <div>Pares: <strong id="pares-memoria">0 / 6</strong></div>
+                <button class="btn-reiniciar-mini" onclick="iniciarMemoria()">🔄 Reiniciar</button>
+            </div>
+
+            <div class="grid-memoria" id="grid-memoria">
+                <!-- Las cartas se generan automáticamente con juegos.js -->
+            </div>
+        </section>
+
+        <!-- ==================== JUEGO 3: NEO-WORDLE NAVIDEÑO ==================== -->
+        <section id="panel-wordle" class="panel-juego">
+            <div class="marcador-juego">
+                <div>Adivina la palabra (5 letras)</div>
+                <button class="btn-reiniciar-mini" onclick="iniciarWordle()">🔄 Nueva</button>
+            </div>
+
+            <div id="mensaje-wordle" class="mensaje-wordle"></div>
+
+            <!-- Tablero de 6 filas x 5 letras -->
+            <div class="tablero-wordle" id="tablero-wordle"></div>
+
+            <!-- Teclado táctil para celular -->
+            <div class="teclado-wordle" id="teclado-wordle"></div>
+        </section>
+
+    </main>
+
+    <!-- REPRODUCTOR MP3 NAVIDEÑO -->
+    <audio id="audio-navidad" src="musica/navidad.mp3" loop preload="auto"></audio>
+    <button id="btn-musica-mp3" class="btn-musica-flotante" onclick="toggleMusicaMP3()">
+        🎵 <span id="estado-musica">Música: OFF</span>
+    </button>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026 <strong>NeoStudio</strong> • Zona Arcade Navideña</p>
+        <div class="footer-controles">
+            <button id="btn-nieve" class="btn-navidad-toggle">❄️ Pausar / Activar Nieve</button>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <button class="whatsapp-flotante" onclick="enviarWhatsApp('Hola NeoStudio, vengo de la sección de juegos')" aria-label="Chat de WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/juegos.js"></script>
+</body>
+</html>

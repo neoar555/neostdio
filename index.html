@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeoStudio | Servicios Digitales y Trámites</title>
+    <link rel="icon" href="./img/neologo.ico" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./css/estilos.css">
@@ -50,13 +51,16 @@
                 <a href="#contacto" class="nav-item" data-vista="contacto" onclick="cambiarVista('contacto')">Contacto</a>
                 <a href="#acerca" class="nav-item" data-vista="acerca" onclick="cambiarVista('acerca')">Acerca de</a>
                 
-                <!-- Espacio reservado para tus futuros minijuegos -->
-                <a href="#minijuegos" class="nav-item nav-juegos" data-vista="minijuegos" onclick="cambiarVista('minijuegos')">
-                    <i class="fa-solid fa-gamepad"></i> Juegos <span class="badge-pronto">Pronto</span>
+                <!-- Espacio reservado para tus minijuegos -->
+                <a href="juegos.html" class="nav-item nav-juegos">
+                    <i class="fa-solid fa-gamepad"></i> Juegos <span class="badge-pronto">¡Nuevo!</span>
                 </a>
             </nav>
         </div>
     </header>
+
+    <!-- Guirnalda de foquitos navideños -->
+    <div class="guirnalda-navidad" id="guirnalda-luces" aria-hidden="true"></div>
 
     <!-- CONTENIDO PRINCIPAL DE VISTAS -->
     <main id="app-contenido">
@@ -341,14 +345,15 @@
         <div class="footer-controles">
             <button id="btn-nieve" class="btn-navidad-toggle">❄️ Pausar / Activar Nieve</button>
         </div>
-        <!-- MINI REPRODUCTOR NAVIDEÑO -->
-        <!-- <div class="reproductor-navidad" id="reproductor-box">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/HMLUpcCKdM0?si=CUCTTZp2sfVRkbCh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div> -->
+        <!-- REPRODUCTOR DE MÚSICA NAVIDEÑA -->
+        <audio id="audio-navidad" src="musica/navidad.mp3" loop preload="auto"></audio>
+        <button id="btn-musica-mp3" class="btn-musica-flotante" onclick="toggleMusicaMP3()">
+            🎵 <span id="estado-musica">Música: OFF</span>
+        </button>
     </footer>
 
     <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-    <button class="whatsapp-flotante" onclick="enviarWhatsApp('Hola NeoStudio, tengo una consulta')" aria-label="Chat de WhatsApp">
+    <button class="whatsapp-flotante" onclick="enviarWhatsApp('¡Hola! Tengo una consulta...')" aria-label="Chat de WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </button>
 
